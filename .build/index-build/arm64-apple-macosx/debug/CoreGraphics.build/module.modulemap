@@ -1,4 +1,0 @@
-module CoreGraphics {
-    header "/Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/CoreGraphics.build/CoreGraphics-Swift.h"
-    requires objc
-}
