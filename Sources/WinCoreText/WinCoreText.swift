@@ -9,7 +9,7 @@ public func CTFontCreate(name: String, size: Double) -> CTFont {
     CTFont(name as CFString, size: size)
 }
 #else
-import CoreGraphics
+import WinCoreGraphics
 
 /// A typography font descriptor, backed by `IDWriteFont` / `IDWriteFontFamily` on Windows.
 public struct CTFont: Sendable {

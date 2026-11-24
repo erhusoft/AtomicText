@@ -2,24 +2,24 @@
 import PackageDescription
 
 let package = Package(
-    name: "CoreText",
+    name: "WinCoreText",
     platforms: [.macOS(.v13)],
     products: [
-        .library(name: "CoreText", targets: ["CoreText"]),
+        .library(name: "WinCoreText", targets: ["WinCoreText"]),
     ],
     dependencies: [
         .package(path: "../CoreGraphics"),
     ],
     targets: [
         .target(
-            name: "CoreText",
+            name: "WinCoreText",
             dependencies: [
-                .product(name: "CoreGraphics", package: "CoreGraphics"),
+                .product(name: "WinCoreGraphics", package: "CoreGraphics"),
             ]
         ),
         .testTarget(
-            name: "CoreTextTests",
-            dependencies: ["CoreText"]
+            name: "WinCoreTextTests",
+            dependencies: ["WinCoreText"]
         ),
     ]
 )

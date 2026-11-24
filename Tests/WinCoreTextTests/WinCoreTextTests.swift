@@ -1,9 +1,8 @@
 import Testing
-import CoreGraphics
-@testable import CoreText
+@testable import WinCoreText
 
-@Suite("CoreTextTests")
-struct CoreTextTests {
+@Suite("WinCoreTextTests")
+struct WinCoreTextTests {
     @Test
     func testFontAndLineMetrics() {
         let font = CTFontCreate(name: "Arial", size: 16)
