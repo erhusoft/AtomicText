@@ -109,6 +109,11 @@ public struct CTLine: Sendable {
         return CGSize(width: width, height: font.lineHeight)
         #endif
     }
+
+    /// Draws the text line into the provided graphics context (`CoreText.CTLineDraw`).
+    public func draw(in context: CGContext, at point: CGPoint = .zero) {
+        context.showTextAtPoint(x: point.x, y: point.y, text: text, fontName: font.name, fontSize: font.size)
+    }
 }
 
 // MARK: - Framesetter & Text Layout Engine
