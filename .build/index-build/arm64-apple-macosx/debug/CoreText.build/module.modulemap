@@ -1,0 +1,4 @@
+module CoreText {
+    header "/Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/CoreText.build/CoreText-Swift.h"
+    requires objc
+}

@@ -1,0 +1,11 @@
+{
+  "": {
+    "swift-dependencies": "/Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/CoreGraphics.build/master.swiftdeps"
+  },
+  "/Users/erhusoft/Frameworks Swift/CoreGraphics/Sources/CoreGraphics/CoreGraphics.swift": {
+    "dependencies": "/Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/CoreGraphics.build/CoreGraphics.d",
+    "object": "/Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/CoreGraphics.build/CoreGraphics.swift.o",
+    "swiftmodule": "/Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/CoreGraphics.build/CoreGraphics~partial.swiftmodule",
+    "swift-dependencies": "/Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/CoreGraphics.build/CoreGraphics.swiftdeps"
+  }
+}

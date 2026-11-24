@@ -1,0 +1,828 @@
+{
+  "builtTestProducts" : [
+    {
+      "binaryPath" : "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/CoreTextPackageTests.xctest/Contents/MacOS/CoreTextPackageTests",
+      "packagePath" : "/Users/erhusoft/Frameworks Swift/CoreText",
+      "productName" : "CoreTextPackageTests"
+    }
+  ],
+  "copyCommands" : {
+
+  },
+  "explicitTargetDependencyImportCheckingMode" : {
+    "none" : {
+
+    }
+  },
+  "generatedSourceTargetSet" : [
+
+  ],
+  "pluginDescriptions" : [
+
+  ],
+  "swiftCommands" : {
+    "C.CoreGraphics-arm64-apple-macosx15.0-debug.module" : {
+      "executable" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "fileList" : "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/CoreGraphics.build/sources",
+      "importPath" : "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/erhusoft/Frameworks Swift/CoreGraphics/Sources/CoreGraphics/CoreGraphics.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/CoreGraphics.build/sources"
+        }
+      ],
+      "isLibrary" : true,
+      "moduleName" : "CoreGraphics",
+      "moduleOutputPath" : "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/Modules/CoreGraphics.swiftmodule",
+      "objects" : [
+        "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/CoreGraphics.build/CoreGraphics.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "arm64-apple-macosx13.0",
+        "-incremental",
+        "-enable-batch-mode",
+        "-serialize-diagnostics",
+        "-index-store-path",
+        "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/index/store",
+        "-Onone",
+        "-enable-testing",
+        "-j8",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+        "-module-cache-path",
+        "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/ModuleCache",
+        "-parseable-output",
+        "-parse-as-library",
+        "-emit-objc-header",
+        "-emit-objc-header-path",
+        "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/CoreGraphics.build/include/CoreGraphics-Swift.h",
+        "-swift-version",
+        "6",
+        "-plugin-path",
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-I",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-L",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "coregraphics"
+      ],
+      "outputFileMapPath" : "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/CoreGraphics.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/CoreGraphics.build/CoreGraphics.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/Modules/CoreGraphics.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/erhusoft/Frameworks Swift/CoreGraphics/Sources/CoreGraphics/CoreGraphics.swift"
+      ],
+      "tempsPath" : "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/CoreGraphics.build",
+      "wholeModuleOptimization" : false
+    },
+    "C.CoreText-arm64-apple-macosx15.0-debug.module" : {
+      "executable" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "fileList" : "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/CoreText.build/sources",
+      "importPath" : "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/erhusoft/Frameworks Swift/CoreText/Sources/CoreText/CoreText.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/Modules/CoreGraphics.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/CoreText.build/sources"
+        }
+      ],
+      "isLibrary" : true,
+      "moduleName" : "CoreText",
+      "moduleOutputPath" : "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/Modules/CoreText.swiftmodule",
+      "objects" : [
+        "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/CoreText.build/CoreText.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "arm64-apple-macosx13.0",
+        "-incremental",
+        "-enable-batch-mode",
+        "-serialize-diagnostics",
+        "-index-store-path",
+        "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/index/store",
+        "-Onone",
+        "-enable-testing",
+        "-j8",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+        "-module-cache-path",
+        "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/ModuleCache",
+        "-parseable-output",
+        "-parse-as-library",
+        "-emit-objc-header",
+        "-emit-objc-header-path",
+        "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/CoreText.build/include/CoreText-Swift.h",
+        "-swift-version",
+        "6",
+        "-plugin-path",
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-I",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-L",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "coretext"
+      ],
+      "outputFileMapPath" : "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/CoreText.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/CoreText.build/CoreText.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/Modules/CoreText.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/erhusoft/Frameworks Swift/CoreText/Sources/CoreText/CoreText.swift"
+      ],
+      "tempsPath" : "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/CoreText.build",
+      "wholeModuleOptimization" : false
+    },
+    "C.CoreTextPackageTests-arm64-apple-macosx15.0-debug.module" : {
+      "executable" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "fileList" : "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/CoreTextPackageTests.build/sources",
+      "importPath" : "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/CoreTextPackageTests.derived/runner.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/Modules/CoreTextTests.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/CoreTextPackageTests.build/sources"
+        }
+      ],
+      "isLibrary" : true,
+      "moduleName" : "CoreTextPackageTests",
+      "moduleOutputPath" : "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/Modules/CoreTextPackageTests.swiftmodule",
+      "objects" : [
+        "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/CoreTextPackageTests.build/runner.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "arm64-apple-macosx13.0",
+        "-incremental",
+        "-enable-batch-mode",
+        "-serialize-diagnostics",
+        "-index-store-path",
+        "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/index/store",
+        "-Onone",
+        "-enable-testing",
+        "-Xfrontend",
+        "-enable-cross-import-overlays",
+        "-j8",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+        "-module-cache-path",
+        "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/ModuleCache",
+        "-parseable-output",
+        "-parse-as-library",
+        "-emit-objc-header",
+        "-emit-objc-header-path",
+        "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/CoreTextPackageTests.build/include/CoreTextPackageTests-Swift.h",
+        "-plugin-path",
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-I",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-L",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "coretext"
+      ],
+      "outputFileMapPath" : "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/CoreTextPackageTests.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/CoreTextPackageTests.build/runner.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/Modules/CoreTextPackageTests.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/CoreTextPackageTests.derived/runner.swift"
+      ],
+      "tempsPath" : "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/CoreTextPackageTests.build",
+      "wholeModuleOptimization" : false
+    },
+    "C.CoreTextTests-arm64-apple-macosx15.0-debug.module" : {
+      "executable" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "fileList" : "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/CoreTextTests.build/sources",
+      "importPath" : "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/erhusoft/Frameworks Swift/CoreText/Tests/CoreTextTests/CoreTextTests.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/Modules/CoreText.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/CoreTextTests.build/sources"
+        }
+      ],
+      "isLibrary" : true,
+      "moduleName" : "CoreTextTests",
+      "moduleOutputPath" : "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/Modules/CoreTextTests.swiftmodule",
+      "objects" : [
+        "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/CoreTextTests.build/CoreTextTests.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "arm64-apple-macosx14.0",
+        "-incremental",
+        "-enable-batch-mode",
+        "-serialize-diagnostics",
+        "-index-store-path",
+        "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/index/store",
+        "-Onone",
+        "-enable-testing",
+        "-Xfrontend",
+        "-enable-cross-import-overlays",
+        "-j8",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+        "-module-cache-path",
+        "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/ModuleCache",
+        "-parseable-output",
+        "-parse-as-library",
+        "-swift-version",
+        "6",
+        "-plugin-path",
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-I",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-L",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "coretext"
+      ],
+      "outputFileMapPath" : "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/CoreTextTests.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/CoreTextTests.build/CoreTextTests.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/Modules/CoreTextTests.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/erhusoft/Frameworks Swift/CoreText/Tests/CoreTextTests/CoreTextTests.swift"
+      ],
+      "tempsPath" : "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/CoreTextTests.build",
+      "wholeModuleOptimization" : false
+    }
+  },
+  "swiftFrontendCommands" : {
+
+  },
+  "swiftTargetScanArgs" : {
+    "CoreGraphics" : [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-module-name",
+      "CoreGraphics",
+      "-package-name",
+      "coregraphics",
+      "-c",
+      "/Users/erhusoft/Frameworks Swift/CoreGraphics/Sources/CoreGraphics/CoreGraphics.swift",
+      "-I",
+      "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/Modules",
+      "-target",
+      "arm64-apple-macosx13.0",
+      "-incremental",
+      "-enable-batch-mode",
+      "-serialize-diagnostics",
+      "-index-store-path",
+      "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/index/store",
+      "-Onone",
+      "-enable-testing",
+      "-j8",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+      "-module-cache-path",
+      "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/ModuleCache",
+      "-parseable-output",
+      "-parse-as-library",
+      "-emit-objc-header",
+      "-emit-objc-header-path",
+      "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/CoreGraphics.build/include/CoreGraphics-Swift.h",
+      "-swift-version",
+      "6",
+      "-plugin-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-I",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-L",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "coregraphics",
+      "-driver-use-frontend-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+    ],
+    "CoreText" : [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-module-name",
+      "CoreText",
+      "-package-name",
+      "coretext",
+      "-c",
+      "/Users/erhusoft/Frameworks Swift/CoreText/Sources/CoreText/CoreText.swift",
+      "-I",
+      "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/Modules",
+      "-target",
+      "arm64-apple-macosx13.0",
+      "-incremental",
+      "-enable-batch-mode",
+      "-serialize-diagnostics",
+      "-index-store-path",
+      "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/index/store",
+      "-Onone",
+      "-enable-testing",
+      "-j8",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+      "-module-cache-path",
+      "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/ModuleCache",
+      "-parseable-output",
+      "-parse-as-library",
+      "-emit-objc-header",
+      "-emit-objc-header-path",
+      "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/CoreText.build/include/CoreText-Swift.h",
+      "-swift-version",
+      "6",
+      "-plugin-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-I",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-L",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "coretext",
+      "-driver-use-frontend-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+    ],
+    "CoreTextPackageTests" : [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-module-name",
+      "CoreTextPackageTests",
+      "-package-name",
+      "coretext",
+      "-c",
+      "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/CoreTextPackageTests.derived/runner.swift",
+      "-I",
+      "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/Modules",
+      "-target",
+      "arm64-apple-macosx13.0",
+      "-incremental",
+      "-enable-batch-mode",
+      "-serialize-diagnostics",
+      "-index-store-path",
+      "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/index/store",
+      "-Onone",
+      "-enable-testing",
+      "-Xfrontend",
+      "-enable-cross-import-overlays",
+      "-j8",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+      "-module-cache-path",
+      "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/ModuleCache",
+      "-parseable-output",
+      "-parse-as-library",
+      "-emit-objc-header",
+      "-emit-objc-header-path",
+      "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/CoreTextPackageTests.build/include/CoreTextPackageTests-Swift.h",
+      "-plugin-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-I",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-L",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "coretext",
+      "-driver-use-frontend-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+    ],
+    "CoreTextTests" : [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-module-name",
+      "CoreTextTests",
+      "-package-name",
+      "coretext",
+      "-c",
+      "/Users/erhusoft/Frameworks Swift/CoreText/Tests/CoreTextTests/CoreTextTests.swift",
+      "-I",
+      "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/Modules",
+      "-target",
+      "arm64-apple-macosx14.0",
+      "-incremental",
+      "-enable-batch-mode",
+      "-serialize-diagnostics",
+      "-index-store-path",
+      "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/index/store",
+      "-Onone",
+      "-enable-testing",
+      "-Xfrontend",
+      "-enable-cross-import-overlays",
+      "-j8",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+      "-module-cache-path",
+      "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/ModuleCache",
+      "-parseable-output",
+      "-parse-as-library",
+      "-swift-version",
+      "6",
+      "-plugin-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-I",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-L",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "coretext",
+      "-driver-use-frontend-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+    ]
+  },
+  "targetDependencyMap" : {
+    "CoreGraphics" : [
+
+    ],
+    "CoreText" : [
+      "CoreGraphics"
+    ],
+    "CoreTextPackageTests" : [
+      "CoreTextTests",
+      "CoreText",
+      "CoreGraphics"
+    ],
+    "CoreTextTests" : [
+      "CoreText",
+      "CoreGraphics"
+    ]
+  },
+  "testDiscoveryCommands" : {
+
+  },
+  "testEntryPointCommands" : {
+    "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/CoreTextPackageTests.derived/runner.swift" : {
+      "inputs" : [
+
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/CoreTextPackageTests.derived/runner.swift"
+        }
+      ]
+    }
+  },
+  "traitConfiguration" : {
+    "default" : {
+
+    }
+  },
+  "writeCommands" : {
+    "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/CoreGraphics.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/erhusoft/Frameworks Swift/CoreGraphics/Sources/CoreGraphics/CoreGraphics.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/CoreGraphics.build/sources"
+    },
+    "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/CoreText.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/erhusoft/Frameworks Swift/CoreText/Sources/CoreText/CoreText.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/CoreText.build/sources"
+    },
+    "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/CoreTextPackageTests.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/CoreTextPackageTests.derived/runner.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/CoreTextPackageTests.build/sources"
+    },
+    "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/CoreTextPackageTests.product/Objects.LinkFileList" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<link-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/CoreGraphics.build/CoreGraphics.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/CoreText.build/CoreText.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/CoreTextPackageTests.build/runner.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/CoreTextTests.build/CoreTextTests.swift.o"
+        }
+      ],
+      "outputFilePath" : "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/CoreTextPackageTests.product/Objects.LinkFileList"
+    },
+    "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/CoreTextTests.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/erhusoft/Frameworks Swift/CoreText/Tests/CoreTextTests/CoreTextTests.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/CoreTextTests.build/sources"
+    },
+    "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt" : {
+      "alwaysOutOfDate" : true,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<swift-get-version>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+        }
+      ],
+      "outputFilePath" : "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"
+    }
+  }
+}

@@ -1,0 +1,4 @@
+module CoreTextPackageTests {
+    header "/Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/CoreTextPackageTests.build/CoreTextPackageTests-Swift.h"
+    requires objc
+}

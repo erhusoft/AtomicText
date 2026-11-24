@@ -1,0 +1,107 @@
+client:
+  name: basic
+  file-system: device-agnostic
+tools: {}
+targets:
+  "CoreGraphics-arm64-apple-macosx15.0-debug.module": ["<CoreGraphics-arm64-apple-macosx15.0-debug.module>"]
+  "CoreText-arm64-apple-macosx15.0-debug.module": ["<CoreText-arm64-apple-macosx15.0-debug.module>"]
+  "CoreTextPackageTests-arm64-apple-macosx15.0-debug.module": ["<CoreTextPackageTests-arm64-apple-macosx15.0-debug.module>"]
+  "CoreTextTests-arm64-apple-macosx15.0-debug.module": ["<CoreTextTests-arm64-apple-macosx15.0-debug.module>"]
+  "PackageStructure": ["<PackageStructure>"]
+  "main": ["<CoreText-arm64-apple-macosx15.0-debug.module>"]
+  "test": ["<CoreText-arm64-apple-macosx15.0-debug.module>","<CoreTextTests-arm64-apple-macosx15.0-debug.module>"]
+default: "main"
+nodes:
+  "/Users/erhusoft/Frameworks Swift/CoreText/Sources/CoreText/":
+    is-directory-structure: true
+    content-exclusion-patterns: [".git",".build"]
+  "/Users/erhusoft/Frameworks Swift/CoreText/Tests/CoreTextTests/":
+    is-directory-structure: true
+    content-exclusion-patterns: [".git",".build"]
+commands:
+  "/Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/CoreGraphics.build/sources":
+    tool: write-auxiliary-file
+    inputs: ["<sources-file-list>","/Users/erhusoft/Frameworks Swift/CoreGraphics/Sources/CoreGraphics/CoreGraphics.swift"]
+    outputs: ["/Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/CoreGraphics.build/sources"]
+    description: "Write auxiliary file /Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/CoreGraphics.build/sources"
+
+  "/Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/CoreText.build/sources":
+    tool: write-auxiliary-file
+    inputs: ["<sources-file-list>","/Users/erhusoft/Frameworks Swift/CoreText/Sources/CoreText/CoreText.swift"]
+    outputs: ["/Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/CoreText.build/sources"]
+    description: "Write auxiliary file /Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/CoreText.build/sources"
+
+  "/Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/CoreTextPackageTests.build/sources":
+    tool: write-auxiliary-file
+    inputs: ["<sources-file-list>","/Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/CoreTextPackageTests.derived/runner.swift"]
+    outputs: ["/Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/CoreTextPackageTests.build/sources"]
+    description: "Write auxiliary file /Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/CoreTextPackageTests.build/sources"
+
+  "/Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/CoreTextTests.build/sources":
+    tool: write-auxiliary-file
+    inputs: ["<sources-file-list>","/Users/erhusoft/Frameworks Swift/CoreText/Tests/CoreTextTests/CoreTextTests.swift"]
+    outputs: ["/Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/CoreTextTests.build/sources"]
+    description: "Write auxiliary file /Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/CoreTextTests.build/sources"
+
+  "/Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt":
+    tool: write-auxiliary-file
+    inputs: ["<swift-get-version>","/Library/Developer/CommandLineTools/usr/bin/swiftc"]
+    outputs: ["/Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt"]
+    always-out-of-date: "true"
+    description: "Write auxiliary file /Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt"
+
+  "<CoreGraphics-arm64-apple-macosx15.0-debug.module>":
+    tool: phony
+    inputs: ["/Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/Modules/CoreGraphics.swiftmodule"]
+    outputs: ["<CoreGraphics-arm64-apple-macosx15.0-debug.module>"]
+
+  "<CoreText-arm64-apple-macosx15.0-debug.module>":
+    tool: phony
+    inputs: ["/Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/Modules/CoreText.swiftmodule"]
+    outputs: ["<CoreText-arm64-apple-macosx15.0-debug.module>"]
+
+  "<CoreTextPackageTests-arm64-apple-macosx15.0-debug.module>":
+    tool: phony
+    inputs: ["/Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/Modules/CoreTextPackageTests.swiftmodule"]
+    outputs: ["<CoreTextPackageTests-arm64-apple-macosx15.0-debug.module>"]
+
+  "<CoreTextTests-arm64-apple-macosx15.0-debug.module>":
+    tool: phony
+    inputs: ["/Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/Modules/CoreTextTests.swiftmodule"]
+    outputs: ["<CoreTextTests-arm64-apple-macosx15.0-debug.module>"]
+
+  "C.CoreGraphics-arm64-apple-macosx15.0-debug.module":
+    tool: shell
+    inputs: ["/Users/erhusoft/Frameworks Swift/CoreGraphics/Sources/CoreGraphics/CoreGraphics.swift","/Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt","/Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/CoreGraphics.build/sources"]
+    outputs: ["/Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/Modules/CoreGraphics.swiftmodule"]
+    description: "Compiling Swift Module 'CoreGraphics' (1 sources)"
+    args: ["/Library/Developer/CommandLineTools/usr/bin/swiftc","-module-name","CoreGraphics","-emit-dependencies","-emit-module","-emit-module-path","/Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/Modules/CoreGraphics.swiftmodule","-output-file-map","/Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/CoreGraphics.build/output-file-map.json","-parse-as-library","-incremental","@/Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/CoreGraphics.build/sources","-I","/Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/Modules","-target","arm64-apple-macosx13.0","-enable-batch-mode","-Onone","-enable-testing","-j8","-DSWIFT_PACKAGE","-DDEBUG","-module-cache-path","/Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/ModuleCache","-parseable-output","-parse-as-library","-emit-objc-header","-emit-objc-header-path","/Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/CoreGraphics.build/CoreGraphics-Swift.h","-swift-version","6","-Xfrontend","-experimental-lazy-typecheck","-Xfrontend","-experimental-skip-all-function-bodies","-Xfrontend","-experimental-allow-module-with-compiler-errors","-Xfrontend","-empty-abi-descriptor","-F","/Library/Developer/CommandLineTools/Library/Developer/Frameworks","-sdk","/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk","-g","-Xcc","-isysroot","-Xcc","/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk","-Xcc","-fPIC","-Xcc","-g","-package-name","coregraphics"]
+
+  "C.CoreText-arm64-apple-macosx15.0-debug.module":
+    tool: shell
+    inputs: ["/Users/erhusoft/Frameworks Swift/CoreText/Sources/CoreText/CoreText.swift","/Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt","/Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/Modules/CoreGraphics.swiftmodule","/Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/CoreText.build/sources"]
+    outputs: ["/Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/Modules/CoreText.swiftmodule"]
+    description: "Compiling Swift Module 'CoreText' (1 sources)"
+    args: ["/Library/Developer/CommandLineTools/usr/bin/swiftc","-module-name","CoreText","-emit-dependencies","-emit-module","-emit-module-path","/Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/Modules/CoreText.swiftmodule","-output-file-map","/Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/CoreText.build/output-file-map.json","-parse-as-library","-incremental","@/Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/CoreText.build/sources","-I","/Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/Modules","-target","arm64-apple-macosx13.0","-enable-batch-mode","-Onone","-enable-testing","-j8","-DSWIFT_PACKAGE","-DDEBUG","-module-cache-path","/Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/ModuleCache","-parseable-output","-parse-as-library","-emit-objc-header","-emit-objc-header-path","/Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/CoreText.build/CoreText-Swift.h","-swift-version","6","-Xfrontend","-experimental-lazy-typecheck","-Xfrontend","-experimental-skip-all-function-bodies","-Xfrontend","-experimental-allow-module-with-compiler-errors","-Xfrontend","-empty-abi-descriptor","-F","/Library/Developer/CommandLineTools/Library/Developer/Frameworks","-sdk","/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk","-g","-Xcc","-isysroot","-Xcc","/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk","-Xcc","-fPIC","-Xcc","-g","-package-name","coretext"]
+
+  "C.CoreTextPackageTests-arm64-apple-macosx15.0-debug.module":
+    tool: shell
+    inputs: ["/Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/CoreTextPackageTests.derived/runner.swift","/Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt","/Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/Modules/CoreTextTests.swiftmodule","/Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/CoreTextPackageTests.build/sources"]
+    outputs: ["/Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/Modules/CoreTextPackageTests.swiftmodule"]
+    description: "Compiling Swift Module 'CoreTextPackageTests' (1 sources)"
+    args: ["/Library/Developer/CommandLineTools/usr/bin/swiftc","-module-name","CoreTextPackageTests","-emit-dependencies","-emit-module","-emit-module-path","/Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/Modules/CoreTextPackageTests.swiftmodule","-output-file-map","/Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/CoreTextPackageTests.build/output-file-map.json","-parse-as-library","-incremental","@/Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/CoreTextPackageTests.build/sources","-I","/Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/Modules","-target","arm64-apple-macosx13.0","-enable-batch-mode","-Onone","-enable-testing","-Xfrontend","-enable-cross-import-overlays","-j8","-DSWIFT_PACKAGE","-DDEBUG","-module-cache-path","/Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/ModuleCache","-parseable-output","-parse-as-library","-emit-objc-header","-emit-objc-header-path","/Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/CoreTextPackageTests.build/CoreTextPackageTests-Swift.h","-Xfrontend","-experimental-lazy-typecheck","-Xfrontend","-experimental-skip-all-function-bodies","-Xfrontend","-experimental-allow-module-with-compiler-errors","-Xfrontend","-empty-abi-descriptor","-F","/Library/Developer/CommandLineTools/Library/Developer/Frameworks","-sdk","/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk","-g","-Xcc","-isysroot","-Xcc","/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk","-Xcc","-fPIC","-Xcc","-g","-package-name","coretext"]
+
+  "C.CoreTextTests-arm64-apple-macosx15.0-debug.module":
+    tool: shell
+    inputs: ["/Users/erhusoft/Frameworks Swift/CoreText/Tests/CoreTextTests/CoreTextTests.swift","/Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt","/Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/Modules/CoreText.swiftmodule","/Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/CoreTextTests.build/sources"]
+    outputs: ["/Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/Modules/CoreTextTests.swiftmodule"]
+    description: "Compiling Swift Module 'CoreTextTests' (1 sources)"
+    args: ["/Library/Developer/CommandLineTools/usr/bin/swiftc","-module-name","CoreTextTests","-emit-dependencies","-emit-module","-emit-module-path","/Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/Modules/CoreTextTests.swiftmodule","-output-file-map","/Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/CoreTextTests.build/output-file-map.json","-parse-as-library","-incremental","@/Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/CoreTextTests.build/sources","-I","/Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/Modules","-target","arm64-apple-macosx13.0","-enable-batch-mode","-Onone","-enable-testing","-Xfrontend","-enable-cross-import-overlays","-j8","-DSWIFT_PACKAGE","-DDEBUG","-module-cache-path","/Users/erhusoft/Frameworks Swift/CoreText/.build/index-build/arm64-apple-macosx/debug/ModuleCache","-parseable-output","-parse-as-library","-swift-version","6","-Xfrontend","-experimental-lazy-typecheck","-Xfrontend","-experimental-skip-all-function-bodies","-Xfrontend","-experimental-allow-module-with-compiler-errors","-Xfrontend","-empty-abi-descriptor","-F","/Library/Developer/CommandLineTools/Library/Developer/Frameworks","-sdk","/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk","-g","-Xcc","-isysroot","-Xcc","/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk","-Xcc","-fPIC","-Xcc","-g","-package-name","coretext"]
+
+  "PackageStructure":
+    tool: package-structure-tool
+    inputs: ["/Users/erhusoft/Frameworks Swift/CoreText/Sources/CoreText/","/Users/erhusoft/Frameworks Swift/CoreText/Tests/CoreTextTests/","/Users/erhusoft/Frameworks Swift/CoreText/Package.swift","/Users/erhusoft/Frameworks Swift/CoreText/Package.resolved"]
+    outputs: ["<PackageStructure>"]
+    description: "Planning build"
+    allow-missing-inputs: true
+

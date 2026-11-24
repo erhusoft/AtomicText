@@ -1,0 +1,3 @@
+module CoreGraphics {
+    header "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/CoreGraphics.build/include/CoreGraphics-Swift.h"
+}

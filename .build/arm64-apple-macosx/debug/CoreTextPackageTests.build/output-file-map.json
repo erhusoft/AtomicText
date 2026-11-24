@@ -1,0 +1,12 @@
+{
+  "": {
+    "swift-dependencies": "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/CoreTextPackageTests.build/master.swiftdeps"
+  },
+  "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/CoreTextPackageTests.derived/runner.swift": {
+    "dependencies": "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/CoreTextPackageTests.build/runner.d",
+    "object": "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/CoreTextPackageTests.build/runner.swift.o",
+    "swiftmodule": "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/CoreTextPackageTests.build/runner~partial.swiftmodule",
+    "swift-dependencies": "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/CoreTextPackageTests.build/runner.swiftdeps",
+    "diagnostics": "/Users/erhusoft/Frameworks Swift/CoreText/.build/arm64-apple-macosx/debug/CoreTextPackageTests.build/runner.dia"
+  }
+}
