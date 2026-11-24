@@ -1,10 +1,11 @@
 import Testing
-@testable import WinCoreText
+import WinCoreText
 
 @Suite("WinCoreTextTests")
 struct WinCoreTextTests {
+
     @Test
-    func testFontAndLineMetrics() {
+    func testFontCreation() {
         let font = CTFontCreate(name: "Arial", size: 16)
         #expect(font != nil)
     }
