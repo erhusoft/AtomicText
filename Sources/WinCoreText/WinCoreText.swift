@@ -44,6 +44,15 @@ public struct CTFont: Sendable, Equatable, Hashable {
         self.weight = weight
     }
 
+    /// Creates a system font with appropriate font family and weight.
+    public static func system(size: Double, weight: Double = 400.0) -> CTFont {
+        #if canImport(Darwin)
+        CTFont(name: "SF Pro", size: size, weight: weight)
+        #else
+        CTFont(name: "Segoe UI Variable Display", size: size, weight: weight)
+        #endif
+    }
+
     /// Font ascent metric above the baseline.
     public var ascent: Double {
         size * 0.8
