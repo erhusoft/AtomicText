@@ -15,11 +15,17 @@ let package = Package(
             name: "WinCoreText",
             dependencies: [
                 .product(name: "WinCoreGraphics", package: "CoreGraphics"),
+            ],
+            swiftSettings: [
+                .define("STANDALONE")
             ]
         ),
         .testTarget(
             name: "WinCoreTextTests",
-            dependencies: ["WinCoreText"]
+            dependencies: ["WinCoreText"],
+            swiftSettings: [
+                .define("STANDALONE")
+            ]
         ),
     ]
 )

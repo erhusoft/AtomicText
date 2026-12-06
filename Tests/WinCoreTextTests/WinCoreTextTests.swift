@@ -10,7 +10,7 @@ struct WinCoreTextTests {
         #expect(font != nil)
     }
 
-    #if !canImport(Darwin)
+    #if !canImport(Darwin) || STANDALONE
     @Test
     func testLineTypographicBoundsAndDraw() {
         let font = CTFont(name: "Segoe UI Variable", size: 14.0)
@@ -28,6 +28,20 @@ struct WinCoreTextTests {
         } else {
             Issue.record("Expected drawText in CGContext")
         }
+    }
+
+    @Test
+    func testFramesetterMultitlineLayout() {
+        let font = CTFont(name: "Segoe UI", size: 12.0)
+        let text = "This is a longer text that will definitely wrap across multiple lines when constrained to a narrow width."
+        let framesetter = CTFramesetter(text: text, font: font)
+        
+        let narrowBounds = framesetter.suggestFrameSize(constraints: CGSize(width: 80, height: 1000))
+        let wideBounds = framesetter.suggestFrameSize(constraints: CGSize(width: 800, height: 1000))
+
+        #expect(narrowBounds.height > wideBounds.height)
+        #expect(narrowBounds.width <= 80)
+        #expect(wideBounds.width <= 800)
     }
     #endif
 }
