@@ -2,27 +2,27 @@
 import PackageDescription
 
 let package = Package(
-    name: "WinCoreText",
+    name: "AtomicText",
     platforms: [.macOS(.v13)],
     products: [
-        .library(name: "WinCoreText", targets: ["WinCoreText"]),
+        .library(name: "AtomicText", targets: ["AtomicText"]),
     ],
     dependencies: [
-        .package(path: "../CoreGraphics"),
+        .package(path: "../AtomicGraphics"),
     ],
     targets: [
         .target(
-            name: "WinCoreText",
+            name: "AtomicText",
             dependencies: [
-                .product(name: "WinCoreGraphics", package: "CoreGraphics"),
+                .product(name: "AtomicGraphics", package: "AtomicGraphics"),
             ],
             swiftSettings: [
                 .define("STANDALONE")
             ]
         ),
         .testTarget(
-            name: "WinCoreTextTests",
-            dependencies: ["WinCoreText"],
+            name: "AtomicTextTests",
+            dependencies: ["AtomicText"],
             swiftSettings: [
                 .define("STANDALONE")
             ]

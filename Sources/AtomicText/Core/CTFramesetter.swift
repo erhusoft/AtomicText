@@ -1,5 +1,5 @@
 import Foundation
-import WinCoreGraphics
+import AtomicGraphics
 
 public final class CTFramesetter: @unchecked Sendable {
     public let text: String

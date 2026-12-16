@@ -1,5 +1,5 @@
 import Foundation
-import WinCoreGraphics
+import AtomicGraphics
 
 public enum CTTextAlignment: UInt8, Sendable {
     case left = 0        // DWRITE_TEXT_ALIGNMENT_LEADING

@@ -1,8 +1,8 @@
 import Testing
-import WinCoreText
+import AtomicText
 
-@Suite("WinCoreTextTests")
-struct WinCoreTextTests {
+@Suite("AtomicTextTests")
+struct AtomicTextTests {
 
     @Test
     func testFontCreation() {
