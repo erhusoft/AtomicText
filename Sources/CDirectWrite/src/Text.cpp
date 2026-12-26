@@ -6,6 +6,9 @@
 #include <wrl/client.h>
 #include <wrl/implements.h>
 #include <algorithm>
+#include <mutex>
+#include <string>
+#include <unordered_map>
 #include <vector>
 #include "../include/CDirectWrite.h"
 
@@ -54,19 +57,100 @@ bool DWHasFamily(const uint16_t *family) {
     return fonts() && SUCCEEDED(fonts()->FindFamilyName(wide(family), &index, &exists)) && exists;
 }
 
+struct FontMetricsKey {
+    std::wstring family;
+    int weight;
+    int stretch;
+    bool isItalic;
+    bool operator==(const FontMetricsKey &o) const {
+        return weight == o.weight && stretch == o.stretch && isItalic == o.isItalic && family == o.family;
+    }
+};
+
+struct FontMetricsKeyHash {
+    size_t operator()(const FontMetricsKey &k) const {
+        size_t h = std::hash<std::wstring>{}(k.family);
+        h ^= (size_t)k.weight * 2654435761u + (size_t)k.stretch * 40503u + (k.isItalic ? 1u : 0u);
+        return h;
+    }
+};
+
+struct TextFormatKey {
+    std::wstring family;
+    int weight;
+    int stretch;
+    bool isItalic;
+    bool wraps;
+    uint32_t sizeBits;
+    bool operator==(const TextFormatKey &o) const {
+        return weight == o.weight && stretch == o.stretch && isItalic == o.isItalic
+            && wraps == o.wraps && sizeBits == o.sizeBits && family == o.family;
+    }
+};
+
+struct TextFormatKeyHash {
+    size_t operator()(const TextFormatKey &k) const {
+        size_t h = std::hash<std::wstring>{}(k.family);
+        h ^= (size_t)k.sizeBits * 2654435761u ^ ((size_t)k.weight << 4) ^ ((size_t)k.stretch << 1) ^ (k.isItalic ? 1u : 0u) ^ (k.wraps ? 2u : 0u);
+        return h;
+    }
+};
+
+static std::mutex g_dwCacheMutex;
+static std::unordered_map<FontMetricsKey, DWFontMetrics, FontMetricsKeyHash> g_metricsCache;
+static std::unordered_map<TextFormatKey, ComPtr<IDWriteTextFormat>, TextFormatKeyHash> g_formatCache;
+
+static ComPtr<IDWriteTextFormat> cachedFormat(const DWFont *font, bool wraps) {
+    float sz = (float)std::max(font->size, 0.01);
+    uint32_t sizeBits = 0;
+    memcpy(&sizeBits, &sz, sizeof(sizeBits));
+    int weight = std::clamp((int)font->weight, 1, 999);
+    TextFormatKey key{std::wstring(wide(font->family)), weight, (int)font->stretch, font->isItalic != 0, wraps, sizeBits};
+    {
+        std::lock_guard<std::mutex> lock(g_dwCacheMutex);
+        auto it = g_formatCache.find(key);
+        if (it != g_formatCache.end()) return it->second;
+    }
+    ComPtr<IDWriteTextFormat> format;
+    if (!factory() || FAILED(factory()->CreateTextFormat(key.family.c_str(), nullptr, (DWRITE_FONT_WEIGHT)weight,
+                                                         key.isItalic ? DWRITE_FONT_STYLE_ITALIC : DWRITE_FONT_STYLE_NORMAL,
+                                                         (DWRITE_FONT_STRETCH)key.stretch, sz, L"", &format))) {
+        return nullptr;
+    }
+    format->SetWordWrapping(wraps ? DWRITE_WORD_WRAPPING_WRAP : DWRITE_WORD_WRAPPING_NO_WRAP);
+    {
+        std::lock_guard<std::mutex> lock(g_dwCacheMutex);
+        if (g_formatCache.size() >= 256) g_formatCache.clear();
+        g_formatCache.emplace(std::move(key), format);
+    }
+    return format;
+}
+
 DWFontMetrics DWGetFontMetrics(const DWFont *font) {
     DWFontMetrics result = {0.95, 0.25, 0, 0.7, 0.5};
+    FontMetricsKey key{std::wstring(wide(font->family)), (int)font->weight, (int)font->stretch, font->isItalic != 0};
+    {
+        std::lock_guard<std::mutex> lock(g_dwCacheMutex);
+        auto it = g_metricsCache.find(key);
+        if (it != g_metricsCache.end()) return it->second;
+    }
     UINT32 index = 0;
     BOOL exists = FALSE;
     ComPtr<IDWriteFontFamily> family;
     ComPtr<IDWriteFont> found;
-    if (!fonts() || FAILED(fonts()->FindFamilyName(wide(font->family), &index, &exists)) || !exists || FAILED(fonts()->GetFontFamily(index, &family))
-        || FAILED(family->GetFirstMatchingFont((DWRITE_FONT_WEIGHT)(int)font->weight, (DWRITE_FONT_STRETCH)font->stretch,
-                                               font->isItalic ? DWRITE_FONT_STYLE_ITALIC : DWRITE_FONT_STYLE_NORMAL, &found))) return result;
+    if (!fonts() || FAILED(fonts()->FindFamilyName(key.family.c_str(), &index, &exists)) || !exists || FAILED(fonts()->GetFontFamily(index, &family))
+        || FAILED(family->GetFirstMatchingFont((DWRITE_FONT_WEIGHT)key.weight, (DWRITE_FONT_STRETCH)key.stretch,
+                                               key.isItalic ? DWRITE_FONT_STYLE_ITALIC : DWRITE_FONT_STYLE_NORMAL, &found))) return result;
     DWRITE_FONT_METRICS metrics;
     found->GetMetrics(&metrics);
     double unit = std::max<UINT16>(metrics.designUnitsPerEm, 1);
-    return {metrics.ascent / unit, metrics.descent / unit, metrics.lineGap / unit, metrics.capHeight / unit, metrics.xHeight / unit};
+    result = {metrics.ascent / unit, metrics.descent / unit, metrics.lineGap / unit, metrics.capHeight / unit, metrics.xHeight / unit};
+    {
+        std::lock_guard<std::mutex> lock(g_dwCacheMutex);
+        if (g_metricsCache.size() >= 256) g_metricsCache.clear();
+        g_metricsCache.emplace(std::move(key), result);
+    }
+    return result;
 }
 
 void DWLayoutSetFont(void *layout, const DWFont *font, uint32_t location, uint32_t length) {
@@ -93,16 +177,33 @@ void DWLayoutSetFont(void *layout, const DWFont *font, uint32_t location, uint32
 }
 
 void *DWLayoutCreate(const uint16_t *string, uint32_t length, const DWFont *font, double width, double height, int32_t alignment) {
-    ComPtr<IDWriteTextFormat> format;
-    IDWriteTextLayout *layout = nullptr;
-    if (!factory() || FAILED(factory()->CreateTextFormat(wide(font->family), nullptr, (DWRITE_FONT_WEIGHT)std::clamp((int)font->weight, 1, 999),
-                                                         font->isItalic ? DWRITE_FONT_STYLE_ITALIC : DWRITE_FONT_STYLE_NORMAL,
-                                                         (DWRITE_FONT_STRETCH)font->stretch, (float)std::max(font->size, 0.01), L"", &format))) return nullptr;
     bool wraps = width < 1e6;
-    format->SetWordWrapping(wraps ? DWRITE_WORD_WRAPPING_WRAP : DWRITE_WORD_WRAPPING_NO_WRAP);
+    ComPtr<IDWriteTextFormat> format = cachedFormat(font, wraps);
+    if (!format) return nullptr;
+    IDWriteTextLayout *layout = nullptr;
     if (FAILED(factory()->CreateTextLayout(wide(string), length, format.Get(), finite(width), finite(height), &layout))) return nullptr;
-    layout->SetTextAlignment(alignment == 1 ? DWRITE_TEXT_ALIGNMENT_TRAILING : alignment == 2 ? DWRITE_TEXT_ALIGNMENT_CENTER : DWRITE_TEXT_ALIGNMENT_LEADING);
-    DWLayoutSetFont(layout, font, 0, length);
+    if (alignment != 0) {
+        layout->SetTextAlignment(alignment == 1 ? DWRITE_TEXT_ALIGNMENT_TRAILING : DWRITE_TEXT_ALIGNMENT_CENTER);
+    }
+    // IDWriteTextFormat already carries family, size, weight, style, and stretch; only apply extra range attributes if set.
+    if (length > 0) {
+        DWRITE_TEXT_RANGE range = {0, length};
+        if (font->isUnderlined) layout->SetUnderline(TRUE, range);
+        if (font->isStruck) layout->SetStrikethrough(TRUE, range);
+        if (font->kerning != 0) {
+            ComPtr<IDWriteTextLayout1> newer;
+            if (SUCCEEDED(layout->QueryInterface(IID_PPV_ARGS(&newer)))) newer->SetCharacterSpacing(0, (float)font->kerning, 0, range);
+        }
+        if (font->hasEvenDigits || font->hasLowercaseSmallCaps || font->hasUppercaseSmallCaps) {
+            ComPtr<IDWriteTypography> typography;
+            if (SUCCEEDED(factory()->CreateTypography(&typography))) {
+                if (font->hasEvenDigits) typography->AddFontFeature({DWRITE_FONT_FEATURE_TAG_TABULAR_FIGURES, 1});
+                if (font->hasLowercaseSmallCaps) typography->AddFontFeature({DWRITE_FONT_FEATURE_TAG_SMALL_CAPITALS, 1});
+                if (font->hasUppercaseSmallCaps) typography->AddFontFeature({DWRITE_FONT_FEATURE_TAG_SMALL_CAPITALS_FROM_CAPITALS, 1});
+                layout->SetTypography(typography.Get(), range);
+            }
+        }
+    }
     return layout;
 }
 
