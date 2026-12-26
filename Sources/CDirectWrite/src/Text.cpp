@@ -209,6 +209,10 @@ void *DWLayoutCreate(const uint16_t *string, uint32_t length, const DWFont *font
 
 void DWLayoutRelease(void *layout) { if (layout) text(layout)->Release(); }
 
+void DWLayoutSetLocale(void *layout, const uint16_t *locale, uint32_t location, uint32_t length) {
+    if (layout && locale && length > 0) text(layout)->SetLocaleName(wide(locale), {location, length});
+}
+
 void DWLayoutSetObject(void *layout, uint32_t location, double width, double height, double baseline) {
     auto room = Microsoft::WRL::Make<Room>();
     room->metrics = {(float)width, (float)height, (float)baseline, FALSE};

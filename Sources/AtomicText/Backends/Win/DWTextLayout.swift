@@ -82,6 +82,11 @@ public final class DWTextLayout: @unchecked Sendable {
     public func set(_ font: DWTextFont, from location: Int, length: Int) {
         font.with { DWLayoutSetFont(native, &$0, UInt32(location), UInt32(length)) }
     }
+    public func setLocale(_ locale: String, from location: Int, length: Int) {
+        guard length > 0, !locale.isEmpty else { return }
+        let units = Array(locale.utf16) + [0]
+        units.withUnsafeBufferPointer { DWLayoutSetLocale(native, $0.baseAddress, UInt32(location), UInt32(length)) }
+    }
     /// Keeps room for something in place of the character at `location`.
     public func setObject(at location: Int, width: Double, height: Double, baseline: Double) {
         DWLayoutSetObject(native, UInt32(location), width, height, baseline)

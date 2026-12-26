@@ -36,6 +36,7 @@ DWFontMetrics DWGetFontMetrics(const DWFont *font);
 void *DWLayoutCreate(const uint16_t *text, uint32_t length, const DWFont *font, double width, double height, int32_t alignment);
 void DWLayoutRelease(void *layout);
 void DWLayoutSetFont(void *layout, const DWFont *font, uint32_t location, uint32_t length);
+void DWLayoutSetLocale(void *layout, const uint16_t *locale, uint32_t location, uint32_t length);
 /// Keeps room for something in place of a character.
 void DWLayoutSetObject(void *layout, uint32_t location, double width, double height, double baseline);
 /// Every line is as tall, with its letters standing at `baseline`.
