@@ -1,10 +1,11 @@
 # AtomicText
 
-Capa de tipografía, métricas y composición de texto compatible con `CoreText` del **Atomic SDK**.
-
-Su función es resolver fuentes y medir/formatear texto para el layout y renderizado del resto del stack, usando **DirectWrite** en Windows y el framework nativo del sistema en macOS.
+Capa de tipografía, medición y composición de texto compatible con `CoreText` del **Atomic SDK**.
 
 ## De qué se encarga
-- **Fuentes:** `CTFont` y `CTFontDescriptor` sobre `IDWriteFont` / `IDWriteFontFamily`.
-- **Formato de texto:** `CTLine`, `CTRun` y `CTFramesetter` sobre `IDWriteTextLayout`.
-- **Métricas:** glifos, límites (*bounds*), avances y saltos de línea para la medición de layout en `AtomicCore`.
+- **Fuentes y líneas:** `CTFont`, `CTFontDescriptor`, `CTLine`, `CTRun` y `CTFramesetter`.
+- **Métricas de texto:** glifos, límites, avances y saltos de línea para medición y dibujo.
+- **Plataformas:** **DirectWrite** en Windows y `CoreText` nativo del sistema en macOS.
+
+## Dependencias
+- [AtomicGraphics](https://github.com/erhusoft/AtomicGraphics)
