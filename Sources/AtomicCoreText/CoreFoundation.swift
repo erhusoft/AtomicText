@@ -15,8 +15,6 @@ public typealias CFMutableAttributedString = NSMutableAttributedString
 public typealias CFDictionary = [AnyHashable: Any]
 public typealias CFArray = [Any]
 public typealias UniChar = UInt16
-/// The number of a glyph in its font (`CoreGraphics.CGGlyph`).
-public typealias CGGlyph = UInt16
 
 /// What a search gives when it finds nothing.
 public let kCFNotFound: CFIndex = -1
