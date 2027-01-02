@@ -237,6 +237,43 @@ struct CoreTextBehaviourTests {
         #expect(canvas.inkColors().allSatisfy { $0.red < 0.05 && $0.green < 0.05 && $0.blue < 0.05 })
     }
 
+    // Drawing as CodeEditTextView does in a flipped view: y goes down, and the text matrix turns the glyphs upright.
+    @Test func drawingInAFlippedContext() throws {
+        let canvas = TestCanvas(width: 200, height: 60)
+        canvas.flip()
+        canvas.context.textMatrix = CGAffineTransform(scaleX: 1, y: -1)
+        canvas.context.textPosition = AtomicCoreTextPoint(x: 20, y: 30)
+        let line = Self.line("Hlg")
+        CTLineDraw(line, canvas.context)
+        #expect(Self.close(Double(canvas.context.textPosition.x), 20 + Self.width(line)))
+        let ink = try #require(canvas.inkBounds())
+        // The baseline is 30 points from the top, with more ink above it than below it.
+        let baseline = 60.0 - 30
+        #expect(ink.minY < baseline && ink.maxY > baseline)
+        #expect(ink.maxY - baseline > 2 * (baseline - ink.minY))
+        #expect(Self.close(ink.minX, 20, 2.5))
+    }
+
+    // Drawing glyphs one by one as SwiftTerm does: in the fill color, at the text position plus each position.
+    @Test func drawingGlyphsOfAFont() throws {
+        let font = Self.font(40)
+        var unit: UInt16 = 0x49
+        var glyph: CGGlyph = 0
+        #expect(CTFontGetGlyphsForCharacters(font, &unit, &glyph, 1))
+        #expect(CTFontGetGlyphWithName(font, "I" as CFString) == glyph)
+        let canvas = TestCanvas(width: 160, height: 60)
+        canvas.context.setFillColor(AtomicCoreTextColor.make(red: 1, green: 0, blue: 0))
+        canvas.context.textPosition = AtomicCoreTextPoint(x: 10, y: 12)
+        var glyphs = [glyph, glyph]
+        var positions = [AtomicCoreTextPoint(x: 0, y: 0), AtomicCoreTextPoint(x: 80, y: 0)]
+        CTFontDrawGlyphs(font, &glyphs, &positions, 2, canvas.context)
+        let ink = try #require(canvas.inkBounds())
+        #expect(ink.minX > 10 && ink.minX < 30 && ink.maxX > 90 && ink.maxX < 120)
+        #expect(ink.minY >= 11 && ink.minY <= 13.5)
+        let colors = canvas.inkColors()
+        #expect(!colors.isEmpty && colors.allSatisfy { $0.red > 0.9 && $0.blue < 0.1 })
+    }
+
     @Test func drawingColors() throws {
         let red = AtomicCoreTextColor.make(red: 1, green: 0, blue: 0)
         let canvas = TestCanvas(width: 180, height: 60)

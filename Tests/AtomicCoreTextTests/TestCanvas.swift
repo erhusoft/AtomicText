@@ -57,6 +57,16 @@ final class TestCanvas {
         #endif
     }
 
+    /// Makes y go down from the top, as in a flipped view.
+    func flip() {
+        #if os(Windows)
+        context.transform = CGAffineTransform(a: 1, b: 0, c: 0, d: -1, tx: 0, ty: Double(height))
+        #else
+        context.translateBy(x: 0, y: CGFloat(height))
+        context.scaleBy(x: 1, y: -1)
+        #endif
+    }
+
     /// Red, green, blue and alpha of each pixel, not premultiplied, from the top row down.
     func pixels() -> [UInt8] {
         #if os(Windows)
